@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>script</title>
+    </head>
+
+    <body>
+        <div style="text-align: center;">
+            <h2 style="font-family: sans; font-size: 30px;">encrypt</h1>
+        </div>
+        <div style="text-align: center;">
+            <input class="inputClass" type="text" id="userValue" placeholder="enter string">
+            <button class="inputBtn" onclick="inputClick();"><p style="font-family: sans;">encrypt</p></button>
+            <button class="inputBtn" onclick="inputClear();"><p style="font-family: sans;">clear</p></button>
+            <p id="encryptedText" style="margin-top: 0px; margin-bottom: 0px;">no string encrypted</p>
+            <p id="encryptedColors" style="margin-top: 0px; margin-bottom: 40px;"></p>
+        </div>
+        <div style="text-align: center;">
+            <h2 style="font-family: sans; font-size: 30px;">decrypt</h1>
+            <button onclick="square('red');" class="btn" style="background-color: red;"></button>
+            <button onclick="square('orange');" class="btn" style="background-color: orange;"></button>
+            <button onclick="square('yellow');" class="btn" style="background-color: yellow;"></button>
+            <button onclick="square('green');" class="btn" style="background-color: green;"></button>
+            <button onclick="square('blue');" class="btn" style="background-color: blue;"></button>
+            <button onclick="square('purple');" class="btn" style="background-color: purple;"></button>
+            <button onclick="square('pink');" class="btn" style="background-color: pink;"></button>
+            <button onclick="square('black');" class="btn" style="background-color: black;"></button>
+        </div>
+        <div style="text-align: center;">
+            <p id="decryptArea" style="margin-top: 50px;">no string to decrypt</p>
+            <p id="decryptedText" style="margin-top: 20px;"></p>
+            <button style="margin-left: 0px" class="inputBtn" onclick="clearDecrypt();"><p style="font-family: sans;">clear</p></button>
+        </div>
+
+        <!-- LEDGERS -->
+        <p id="ledger1" style="display: none;" ></p>
+
+        <style>
+            .btn {
+                padding: 30px;
+                border-radius: 1em;
+                box-shadow: -4px 4px 8px rgba(0, 0, 0, 0.6);
+                margin-right: 30px;
+                }
+            .inputClass {
+                margin-bottom: 50px;
+                margin-top: 20px
+                }
+            .inputBtn {
+                margin-left: 10px;
+                padding-top: 0px;
+                }
+        </style>
+
+        <script>
+
+            runningDecryptString = []
+            function square(arg) {
+                
+                if (document.getElementById("decryptArea").innerHTML == "no string to decrypt") {
+                    document.getElementById("decryptArea").innerHTML = "";
+                    }
+                var currentContents = document.getElementById("decryptArea").innerHTML
+                if(arg == "red") {
+                    document.getElementById("decryptArea").innerHTML = `${currentContents} <span style="color: red">█</span>`;
+                    runningDecryptString.push("r");
+                }
+                else if(arg == "orange") {
+                    document.getElementById("decryptArea").innerHTML = `${currentContents} <span style="color: orange">█</span>`;
+                    runningDecryptString.push("o");
+                }
+                else if(arg == "yellow") {
+                    document.getElementById("decryptArea").innerHTML = `${currentContents} <span style="color: yellow">█</span>`;
+                    runningDecryptString.push("y");
+                }
+                else if(arg == "green") {
+                    document.getElementById("decryptArea").innerHTML = `${currentContents} <span style="color: green">█</span>`;
+                    runningDecryptString.push("g");
+                }
+                else if(arg == "blue") {
+                    document.getElementById("decryptArea").innerHTML = `${currentContents} <span style="color: blue">█</span>`;
+                    runningDecryptString.push("b");
+                }
+                else if(arg == "purple") {
+                    document.getElementById("decryptArea").innerHTML = `${currentContents} <span style="color: purple">█</span>`;
+                    runningDecryptString.push("p");
+                }
+                else if(arg == "pink") {
+                    document.getElementById("decryptArea").innerHTML = `${currentContents} <span style="color: pink">█</span>`;
+                    runningDecryptString.push("i");
+                }
+                if(arg == "black") {
+                    document.getElementById("decryptArea").innerHTML = `${currentContents} <span style="color: black">█</span>`;
+                    runningDecryptString.push("k");
+                }
+                
+                var finalStr = runningDecryptString.join('');
+                // even pairs only
+                if ((finalStr.length) % 2 === 0) {
+                    const existing = document.getElementById("ledger1").innerHTML;
+                    const pairs = finalStr.match(/.{1,2}/g);
+                    for(item in pairs) {
+                        document.getElementById("ledger1").innerHTML = `${existing}${inverseValue(pairs[item])}`;
+                        }
+                    document.getElementById("decryptedText").innerText = document.getElementById("ledger1").innerHTML;
+                }
+                }
+
+            function inverseValue(arg) {      
+                replacements = {"rr": "a",
+                                "ro": "b",
+                                "ry": "c",
+                                "rg": "d",
+                                "rb": "e",
+                                "rp": "f",
+                                "ri": "g",
+                                "rk": "h",
+                                "or": "i",
+                                "oo": "j",
+                                "oy": "k",
+                                "og": "l",
+                                "ob": "m",
+                                "op": "n",
+                                "oi": "o",
+                                "ok": "p",
+                                "yr": "q",
+                                "yo": "r",
+                                "yy": "s",
+                                "yg": "t",
+                                "yb": "u",
+                                "yp": "v",
+                                "yi": "w",
+                                "yk": "x",
+                                "gr": "y",
+                                "go": "z",
+                                "gy": " ",
+                                "gg": "0",
+                                "gb": "1",
+                                "gp": "2",
+                                "gi": "3",
+                                "gk": "4",
+                                "br": "5",
+                                "bo": "6",
+                                "by": "7",
+                                "bg": "8",
+                                "bb": "9",
+                                "bp": "-",
+                                "bi": "_",
+                                "bk": "(",
+                                "pr": ")",
+                                "po": ":",
+                                "py": ";",
+                                "pg": '"',
+                                "pb": "'",
+                                "pp": ".",
+                                "pi": ",",
+                                "pk": "<",
+                                "kr": ">",
+                                "ko": "?",
+                                "ky": "/",
+                                "kg": "|"
+                               }
+                return replacements[arg];
+                }
+                        
+            function encrypt(arg) {
+                replacements = {"a": "rr",
+                                "b": "ro",
+                                "c": "ry",
+                                "d": "rg",
+                                "e": "rb",
+                                "f": "rp",
+                                "g": "ri",
+                                "h": "rk",
+                                "i": "or",
+                                "j": "oo",
+                                "k": "oy",
+                                "l": "og",
+                                "m": "ob",
+                                "n": "op",
+                                "o": "oi",
+                                "p": "ok",
+                                "q": "yr",
+                                "r": "yo",
+                                "s": "yy",
+                                "t": "yg",
+                                "u": "yb",
+                                "v": "yp",
+                                "w": "yi",
+                                "x": "yk",
+                                "y": "gr",
+                                "z": "go",
+                                " ": "gy",
+                                "0": "gg",
+                                "1": "gb",
+                                "2": "gp",
+                                "3": "gi",
+                                "4": "gk",
+                                "5": "br",
+                                "6": "bo",
+                                "7": "by",
+                                "8": "bg",
+                                "9": "bb",
+                                "-": "bp",
+                                "_": "bi",
+                                "(": "bk",
+                                ")": "pr",
+                                ":": "po",
+                                ";": "py",
+                                '"': "pg",
+                                "'": "pb",
+                                ".": "pp",
+                                ",": "pi",
+                                "<": "pk",
+                                ">": "kr",
+                                "?": "ko",
+                                "/": "ky",
+                                "|": "kg"
+                               }
+                
+                newString = []
+                finalOutput = []
+                finalColors = []
+                alphabet = ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z",
+                                "A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z",
+                                "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+                for (character in arg) {
+                    newString.push(replacements[arg[character]]);
+                    }
+                const newToString = newString.join('');
+                for (char in newToString) {
+                    if (newToString[char] == "r") {
+                        finalOutput.push(`<span style="color: red;">${alphabet[Math.floor(Math.random() * alphabet.length)]}</span>`);
+                        finalColors.push(`<span style="color: red;">█</span>`);
+                        }
+                    else if (newToString[char] == "o") {
+                        finalOutput.push(`<span style="color: orange;">${alphabet[Math.floor(Math.random() * alphabet.length)]}</span>`);
+                        finalColors.push(`<span style="color: orange;">█</span>`);
+                        }
+                    else if (newToString[char] == "y") {
+                        finalOutput.push(`<span style="color: yellow;">${alphabet[Math.floor(Math.random() * alphabet.length)]}</span>`);
+                        finalColors.push(`<span style="color: yellow;">█</span>`);
+                        }
+                    else if (newToString[char] == "g") {
+                        finalOutput.push(`<span style="color: green;">${alphabet[Math.floor(Math.random() * alphabet.length)]}</span>`);
+                        finalColors.push(`<span style="color: green;">█</span>`);
+                        }
+                    else if (newToString[char] == "b") {
+                        finalOutput.push(`<span style="color: blue;">${alphabet[Math.floor(Math.random() * alphabet.length)]}</span>`);
+                        finalColors.push(`<span style="color: blue;">█</span>`);
+                        }
+                    else if (newToString[char] == "p") {
+                        finalOutput.push(`<span style="color: purple;">${alphabet[Math.floor(Math.random() * alphabet.length)]}</span>`);
+                        finalColors.push(`<span style="color: purple;">█</span>`);
+                        }
+                    else if (newToString[char] == "i") {
+                        finalOutput.push(`<span style="color: pink;">${alphabet[Math.floor(Math.random() * alphabet.length)]}</span>`);
+                        finalColors.push(`<span style="color: pink;">█</span>`);
+                        }
+                    else if (newToString[char] == "k") {
+                        finalOutput.push(`<span style="color: black;">${alphabet[Math.floor(Math.random() * alphabet.length)]}</span>`);
+                        finalColors.push(`<span style="color: black;">█</span>`);
+                        }
+                }
+                const finalOutputString = finalOutput.join('');
+                const finalColorString = finalColors.join(' ');
+                document.getElementById("encryptedText").innerHTML = finalOutputString;
+                document.getElementById("encryptedColors").innerHTML = finalColorString;
+                }
+            
+            function inputClick() {
+                const userInput = document.getElementById("userValue").value;
+                encrypt(userInput.toLowerCase());
+                }
+            function inputClear() {
+                document.getElementById("userValue").value = "";
+                }
+            function clearDecrypt() {
+                document.getElementById("decryptArea").innerHTML = "no string to decrypt";
+                document.getElementById("decryptedText").innerHTML = "";
+                document.getElementById("ledger1").innerHTML = "";
+                }
+        </script>
+    </body>
+</html>
